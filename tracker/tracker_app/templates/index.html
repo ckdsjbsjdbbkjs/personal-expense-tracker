@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>personal Expensive Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .forms{
+            margin-top: 20px;
+            margin: auto;
+            padding: 20px;
+            height: 270px;
+            width: 240px;
+            background-color: lightsalmon;
+            position: relative;
+            bottom: 30px;
+           
+        }
+        form{
+            display: flex;
+            flex-direction: column; 
+        }
+        input{
+            
+            width: 200px;
+        }
+
+        .expense{
+            width: 150px;
+            height: 30px;
+            font-size: larger;
+            color: yellow;
+            background-color: rgb(11, 198, 11);
+            padding: auto;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        .table{
+            margin-bottom: 190px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        h2::first-letter{
+            margin: auto;
+            color: rebeccapurple;
+        }
+        h2{
+            margin: auto;
+        }
+
+    </style> 
+</head>
+<body>
+    <div class="container">
+        <h2>Personal Expense Tracker</h2>
+        <div class="forms">
+            <form method="POST" action="{% url 'add' %}">
+                
+                {% csrf_token %}
+                <input type="text" name="category" placeholder="Enter category" required><br>
+                <input type="number" name="amount" placeholder="amount" required><br>
+                <input type="text" name="item" placeholder="sub_category" required><br>
+                <input type="date" name="updated_at" required><br>
+                <button type="submit" class="expense">Add Expense</button>
+        </form>
+    </div>
+    
+        <table class="table" border="black">
+            
+            <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Item</th>
+                <th scope="col">Date</th>
+                <th>Actions</th>
+            </tr>
+        
+            {% for task in Data %}
+            <tr>
+                
+                <td>{{task.category}}</td>
+                <td>{{task.amount}}</td>
+                <td>{{task.item}}</td>
+                <td>{{task.updated_at}}</td>
+
+                <td>
+        <!-- Edit Button -->
+                    <a href="{%url 'update' task.id%}">
+                    <button class="btn btn-primary btn-sm">Edit</button>
+                    </a>
+
+        <!-- Delete Button -->
+                    <form method="POST" action="{%url 'delete' task.id%}" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+
+           
+            
+            {% endfor %}
+        </table>
+    </div>
+    
+</body>
+</html>
